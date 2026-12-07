@@ -45,22 +45,20 @@
 
 ## My changes in this fork
 
-Fork of [Guovin/iptv-api](https://github.com/Guovin/iptv-api). The upstream generator, config
-format and Chinese documentation are unchanged and still apply.
+Fork of [Guovin/iptv-api](https://github.com/Guovin/iptv-api). The upstream generator and
+Chinese documentation below are unchanged.
 
-I added a smaller, opinionated playlist pipeline for my own use:
+**What I added.** A small playlist builder: English or Malay audio only, known US/UK
+channels, no news or reality TV, sports split out. It refuses to publish an empty
+playlist, and the workflow runs the tests before it generates anything.
 
-| File | What it does |
-|---|---|
-| `scripts/auto_playlist.py` | Builds `result.m3u`, `sports.m3u` and `result.txt` from two curated M3U sources. Bounded download (40 MB) with one retry, EXTINF parsing, a language filter that requires every advertised language to be English or Malay, a brand allowlist with trailing wildcards, a news/music/reality denylist, URL dedupe, and a fail-closed guard that refuses to publish an empty playlist. |
-| `tests/test_auto_playlist_names.py` | 17 offline unittest cases covering the language, brand, news/music and reality filters. |
-| `config/us_uk_name_allowlist.txt`, `config/excluded_channels.txt` | The curated lists used by the tests and the pipeline. |
-| `.github/workflows/main.yml` | Manual dispatch plus path-filtered push. Runs the tests before generation, publishes to GitHub Pages and a per-run release, and copies each result to a new `/versions/<tag>/` path because Pages cannot send `Cache-Control`. Fails the run if it modified git history. |
+**Why it matters.** The upstream output is large and general. I wanted something small
+enough to trust, and I did not want a bad batch to replace a good playlist. Every run also
+gets its own URL, because players cache the old one.
 
-Output: [result.m3u](https://mghazalyh.github.io/iptv-api/result.m3u) and
+**Proof.** 17 unit tests, a green end-to-end run, and both playlists live:
+[result.m3u](https://mghazalyh.github.io/iptv-api/result.m3u) ·
 [sports.m3u](https://mghazalyh.github.io/iptv-api/sports.m3u).
-
-Upstream documentation follows.
 
 <div align="center">
   <picture>
